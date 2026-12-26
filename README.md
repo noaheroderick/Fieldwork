@@ -9,13 +9,15 @@ Close any running copy of Fieldwork before installing. The first installation or
 
 ### macOS (Apple silicon or Intel)
 
-Open Terminal. If you already have a checkout, run `git pull` from the repository root instead of cloning again.
+Install **CPython 3.12 (recommended) or 3.11** using the [macOS Python installer](https://www.python.org/downloads/macos/). Apple’s bundled Python 3.9 is not supported. Open Terminal. If you already have a checkout, run `git pull` from the repository root instead of cloning again.
 
 ```sh
 git clone https://github.com/noaheroderick/Fieldwork.git
 cd Fieldwork/macOS
 bash launch-macos.sh
 ```
+
+The installer automatically selects a supported interpreter, creates a separate versioned build environment, upgrades pip, and installs PyObjC from binary wheels rather than compiling it against Xcode. An old `.venv` left by a failed install is ignored, so you do not need to delete it. If Python is installed in a custom location, run `FIELDWORK_PYTHON=/full/path/to/python3.12 bash launch-macos.sh`.
 
 The installer builds and checks `dist/Fieldwork.app`, installs it to `~/Applications/Fieldwork.app`, and opens it. **After closing Fieldwork, reopen it using Finder → Go → Go to Folder → `~/Applications` → Fieldwork.app.** You can also search Spotlight for Fieldwork or keep it in the Dock. No checkout, Terminal, or Python dependency installation is needed for ordinary launches. The locally built bundle is not Developer ID signed/notarized for distribution.
 
@@ -35,7 +37,7 @@ The installer builds and checks a complete `dist/Fieldwork/` executable folder, 
 
 ### Downloadable packages
 
-After both platform pull requests are merged, run the appropriate **macOS** or **Windows** workflow manually from the GitHub Actions tab, then download the native ZIP artifact if the workflow succeeds. You can also build locally with `bash launch-macos.sh --build-only` or `launch-windows.bat --build-only` from the matching platform directory. The local Mac build matches the machine architecture; the hosted macOS build targets Apple silicon. On Windows extract the complete folder before starting the EXE. For CI artifacts, move the extracted app or folder to a permanent location. Use the local install commands above for permanent installation and the Windows Start menu entry.
+The macOS workflow also builds a native ZIP on macOS pull requests to catch installation and packaging failures before merging. From the completed Actions run, download the Fieldwork-macOS artifact. You can also run the appropriate **macOS** or **Windows** workflow manually from the GitHub Actions tab, then download the native ZIP artifact if the workflow succeeds. You can also build locally with `bash launch-macos.sh --build-only` or `launch-windows.bat --build-only` from the matching platform directory. The local Mac build matches the machine architecture; the hosted macOS build targets Apple silicon. On Windows extract the complete folder before starting the EXE. For CI artifacts, move the extracted app or folder to a permanent location. Use the local install commands above for permanent installation and the Windows Start menu entry.
 
 If startup fails, check `startup.log` in the same Fieldwork data folder listed below. If an installer reports a build failure, retain the terminal error text. Do not share personal API keys or training records.
 

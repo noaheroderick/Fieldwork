@@ -28,7 +28,6 @@ jobs:
       - run: node tests/sync-ui.test.js
       - run: node --check web/app.js
   package:
-    if: github.event_name == 'workflow_dispatch'
     needs: validate
     runs-on: macos-15
     defaults:
@@ -41,8 +40,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install -r requirements-build.txt
-      - run: python build_desktop.py --build-only
+      - name: Build with the same installer as local users
+        run: bash launch-macos.sh --build-only
       - run: ditto -c -k --sequesterRsrc --keepParent dist/Fieldwork.app Fieldwork-macOS.zip
       - uses: actions/upload-artifact@v4
         with:

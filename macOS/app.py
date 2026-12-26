@@ -13,6 +13,9 @@ def main():
     if "--check" in sys.argv:
         from core import credential_store
         credential_store()
+        if sys.platform == "darwin":
+            # Verify the native backend and its bundled Objective-C bindings.
+            from webview.platforms import cocoa  # noqa: F401
         import certifi
         assert Path(certifi.where()).is_file()
         return

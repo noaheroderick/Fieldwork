@@ -12,7 +12,7 @@ Close any running copy of Fieldwork before installing. The first installation or
 Open Terminal. If you already have a checkout, run `git pull` from the repository root instead of cloning again.
 
 ```sh
-git clone https://github.com/noaheroderick/Fieldwork/macOS.git
+git clone https://github.com/noaheroderick/Fieldwork.git
 cd Fieldwork/macOS
 bash launch-macos.sh
 ```

@@ -1,2 +1,5 @@
+# Require published binary wheels for Objective-C bindings. Other packages
+# (including pure-Python dependencies) may still be installed from source.
+--only-binary=pyobjc-core,pyobjc-framework-Cocoa,pyobjc-framework-Quartz,pyobjc-framework-WebKit,pyobjc-framework-Security,pyobjc-framework-UniformTypeIdentifiers
 -r requirements.txt
 pyinstaller>=6.11,<7
